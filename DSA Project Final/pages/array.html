@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Array Visualizer</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/array.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ================= Sidebar ================= -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <img src="../css/assets/images/logo.png" alt="Logo">
+
+                <h2>DSA Visualizer</h2>
+
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <ul class="menu">
+
+                <li>
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </li>
+
+                <li class="active">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Data Structures
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-code"></i>
+                    Algorithms
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-circle-info"></i>
+                    About DSA
+                </li>
+
+            </ul>
+
+            <p class="menu-title">LINEAR DATA STRUCTURES</p>
+
+            <ul class="menu">
+
+                <li class="selected">Array</li>
+
+                <li>Stack</li>
+
+                <li>Queue</li>
+
+                <li>Linked List</li>
+
+            </ul>
+
+            <p class="menu-title">NON-LINEAR DATA STRUCTURES</p>
+
+            <ul class="menu">
+
+                <li>Tree</li>
+
+                <li>Graph</li>
+
+                <li>Heap</li>
+
+            </ul>
+
+        </aside>
+
+        <!-- ================= Main ================= -->
+
+        <main class="main">
+
+            <!-- Header -->
+
+            <header class="topbar">
+
+                <div class="left-header">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                    <h1>Array Visualizer</h1>
+
+                </div>
+
+                <div class="right-header">
+
+                    <div class="speed">
+
+                        <label>Speed</label>
+
+                        <input type="range" min="1" max="100" value="50">
+
+                    </div>
+
+                    <button class="theme-btn">
+
+                        <i class="fa-solid fa-moon"></i>
+
+                    </button>
+
+                    <button class="dashboard-btn">
+
+                        Dashboard
+
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- Controls -->
+
+            <section class="controls panel">
+
+                <input
+                    type="number"
+                    id="arrayValue"
+                    placeholder="Value">
+
+                <input
+                    type="number"
+                    id="arrayIndex"
+                    placeholder="Index">
+
+                <button id="insertBtn" class="insert">Insert</button>
+
+                <button id="deleteBtn" class="delete">Delete</button>
+
+                <button id="updateBtn" class="update">Update</button>
+
+                <button id="searchBtn" class="search">Search</button>
+
+                <button id="traverseBtn" class="traverse">Traverse</button>
+
+                <button id="undoBtn" class="undo">Undo</button>
+
+                <button id="clearBtn" class="clear">Clear</button>
+
+            </section>
+
+            <!-- Visualization -->
+
+            <section class="visualization panel">
+
+                <div class="visualization-header">
+
+                    <h2>Array Visualization</h2>
+
+                    <div class="array-info">
+
+                        <span id="arraySize">Size : 0 / 10</span>
+
+                        <span id="arrayStatus">Status : Empty</span>
+
+                    </div>
+
+                </div>
+
+                <div class="visualization-body">
+
+                    <!-- Array diagram -->
+                    <div class="array-area">
+
+                        <div class="array-diagram">
+
+                            <div class="elements-caption">Array Elements</div>
+
+                            <div class="arrows-row" id="arrowsRow"></div>
+
+                            <div class="array-row" id="arrayContainer"></div>
+
+                            <div class="index-caption">
+                                <span class="index-arrow">&#8598;</span>
+                                Array Index
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Character (positioned beside container via JS) -->
+                    <div class="character-area">
+                        <img src="../css/assets/images/person.png" id="character" alt="character">
+                    </div>
+
+                    <!-- Right Dustbin -->
+                    <div class="dustbin-area">
+                        <img src="../css/assets/images/dustbin.png" id="dustbin" alt="dustbin">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Middle -->
+
+            <section class="middle">
+
+                <div class="output panel">
+
+                    <div class="card-header">
+                        <i class="fa-solid fa-terminal"></i>
+                        <h3>Output</h3>
+                    </div>
+
+                    <div id="outputText">
+                        No operations performed.
+                    </div>
+
+                </div>
+
+                <div class="steps panel">
+
+                    <div class="card-header">
+                        <i class="fa-solid fa-list-check"></i>
+                        <h3>Steps</h3>
+                    </div>
+
+                    <div id="stepText">
+                        Waiting for operation...
+                    </div>
+
+                </div>
+
+                <div class="state panel">
+
+                    <div class="card-header">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <h3>Array State</h3>
+                    </div>
+
+                    <div id="stateText">
+                        Empty
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Bottom -->
+
+            <section class="bottom">
+
+                <div class="complexity panel">
+
+                    <div class="card-header">
+                        <i class="fa-solid fa-clock"></i>
+                        <h3>Complexity</h3>
+                    </div>
+
+                    <p>Time : <span id="timeComplexity">-</span></p>
+
+                    <p>Space : <span id="spaceComplexity">-</span></p>
+
+                </div>
+
+                <div class="code panel">
+
+                    <div class="card-header">
+                        <i class="fa-brands fa-python"></i>
+                        <h3>Python Code</h3>
+                    </div>
+
+                    <pre id="pythonCode">
+arr = []
+
+arr.insert(index, value)
+                    </pre>
+
+                </div>
+
+                <div class="explanation panel">
+
+                    <div class="card-header">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <h3>Explanation</h3>
+                    </div>
+
+                    <p id="explanationText">
+
+                        Select an operation to begin.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../js/common-anim.js"></script>
+    <script src="../js/array.js"></script>
+
+</body>
+
+</html>

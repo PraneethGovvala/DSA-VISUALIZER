@@ -1,0 +1,73 @@
+/*=========================================
+  SHARED CHARACTER + DUSTBIN + POPPED-NODE STYLES
+  For non-linear pages (tree, graph, heap)
+=========================================*/
+
+.character-area{
+    position:absolute;
+    bottom:12px;
+    left:20px;
+    z-index:40;
+    width:auto;
+    pointer-events:none;
+}
+.character-area img{
+    width:130px;
+    transform-origin:center bottom;
+}
+
+.dustbin-area{
+    position:absolute;
+    right:10px;
+    bottom:12px;
+    width:110px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:35;
+    pointer-events:none;
+}
+.dustbin-area img{
+    width:110px;
+    transform-origin:center bottom;
+}
+
+.popped-node{
+    position:absolute;
+    width:70px;
+    height:50px;
+    background:linear-gradient(135deg,#8B5CF6,#6D28D9);
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:18px;
+    font-weight:bold;
+    box-shadow:0 8px 18px rgba(124,58,237,.5);
+    z-index:50;
+    pointer-events:none;
+}
+
+.checkmark-pop{
+    position:absolute;
+    font-size:26px;
+    opacity:0;
+    transform:scale(.5);
+    transition:opacity .3s ease, transform .3s ease;
+    z-index:60;
+    pointer-events:none;
+}
+
+@keyframes dustbinShake{
+    0%   { transform:rotate(0deg) scale(1); }
+    20%  { transform:rotate(-8deg) scale(1.05); }
+    40%  { transform:rotate(6deg) scale(1.05); }
+    60%  { transform:rotate(-4deg) scale(1.02); }
+    80%  { transform:rotate(2deg) scale(1.02); }
+    100% { transform:rotate(0deg) scale(1); }
+}
+.dustbin-shake{ animation:dustbinShake .4s ease; }
+
+/* Undo button style shared */
+.controls button.undo{ background:#8B5CF6; }

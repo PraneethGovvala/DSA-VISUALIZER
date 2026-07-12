@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Visualizer</title>
+    <link rel="stylesheet" href="../css/graph.css">
+    <link rel="stylesheet" href="../css/common-anim.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="../css/assets/images/logo.png" alt="Logo">
+                <h2>DSA Visualizer</h2>
+            </div>
+            <p class="menu-title">MAIN MENU</p>
+            <ul class="menu">
+                <li><i class="fa-solid fa-house"></i> Home</li>
+                <li class="active"><i class="fa-solid fa-layer-group"></i> Data Structures</li>
+                <li><i class="fa-solid fa-code"></i> Algorithms</li>
+                <li><i class="fa-solid fa-circle-info"></i> About DSA</li>
+            </ul>
+            <p class="menu-title">LINEAR DATA STRUCTURES</p>
+            <ul class="menu">
+                <li>Array</li><li>Stack</li><li>Queue</li><li>Linked List</li>
+            </ul>
+            <p class="menu-title">NON-LINEAR DATA STRUCTURES</p>
+            <ul class="menu">
+                <li>Tree</li>
+                <li class="selected">Graph</li>
+                <li>Heap</li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="left-header">
+                    <i class="fa-solid fa-bars"></i>
+                    <h1>Graph Visualizer</h1>
+                </div>
+                <div class="right-header">
+                    <div class="speed">
+                        <label>Speed</label>
+                        <input type="range" id="speedRange" min="1" max="100" value="50">
+                    </div>
+                    <button class="theme-btn"><i class="fa-solid fa-moon"></i></button>
+                    <button class="dashboard-btn">Dashboard</button>
+                </div>
+            </header>
+
+            <section class="controls panel">
+                <input type="text" id="nodeInput" placeholder="Node (e.g. A)">
+                <input type="text" id="edgeInput" placeholder="Edge (A-B)">
+                <button id="addNodeBtn" class="insert">Add Node</button>
+                <button id="addEdgeBtn" class="peek">Add Edge</button>
+                <button id="removeEdgeBtn" class="delete">Remove Edge</button>
+                <button id="bfsBtn" class="trav">BFS</button>
+                <button id="dfsBtn" class="trav">DFS</button>
+                <button id="undoBtn" class="undo">Undo</button>
+
+                <button id="clearBtn" class="clear">Clear</button>
+            </section>
+
+            <section class="visualization panel">
+                <div class="visualization-header">
+                    <h2>Graph Visualization</h2>
+                    <div class="stack-info">
+                        <span id="nodeCount">Nodes : 0</span>
+                        <span id="edgeCount">Edges : 0</span>
+                    </div>
+                </div>
+                <div class="visualization-body">
+                    <svg id="graphSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+                    <!-- Character (positioned by JS) -->
+                    <div class="character-area">
+                        <img src="../css/assets/images/person.png" id="character" alt="character">
+                    </div>
+                    <!-- Right Dustbin -->
+                    <div class="dustbin-area">
+                        <img src="../css/assets/images/dustbin.png" id="dustbin" alt="dustbin">
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="middle">
+                <div class="output panel">
+                    <div class="card-header"><i class="fa-solid fa-terminal"></i><h3>Output</h3></div>
+                    <div id="outputText">No operations performed.</div>
+                </div>
+                <div class="steps panel">
+                    <div class="card-header"><i class="fa-solid fa-list-check"></i><h3>Steps</h3></div>
+                    <div id="stepText">Waiting for operation...</div>
+                </div>
+                <div class="state panel">
+                    <div class="card-header"><i class="fa-solid fa-circle-nodes"></i><h3>Traversal Order</h3></div>
+                    <div id="stateText">Empty</div>
+                </div>
+            </section>
+
+            <section class="bottom">
+                <div class="complexity panel">
+                    <div class="card-header"><i class="fa-solid fa-clock"></i><h3>Complexity</h3></div>
+                    <p>Time : <span id="timeComplexity">-</span></p>
+                    <p>Space : <span id="spaceComplexity">-</span></p>
+                </div>
+                <div class="code panel">
+                    <div class="card-header"><i class="fa-brands fa-python"></i><h3>Python Code</h3></div>
+                    <pre id="pythonCode">graph = {}
+graph[node] = []
+graph[a].append(b)</pre>
+                </div>
+                <div class="explanation panel">
+                    <div class="card-header"><i class="fa-solid fa-lightbulb"></i><h3>Explanation</h3></div>
+                    <p id="explanationText">Select an operation to begin.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../js/common-anim.js"></script>
+    <script src="../js/graph.js"></script>
+</body>
+</html>
